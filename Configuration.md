@@ -1,5 +1,3 @@
-# How to configure uMurmur
-
 1. The max_bandwidth parameter unit is bits/second (changed from 0.1.x) per user.
 2. The Root channel bust be defined first in the channel list.
 3. The child channels must have their parent channel defined before in the list.
