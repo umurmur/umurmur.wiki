@@ -28,12 +28,12 @@ Using GNU Autotools
 
 Make sure you have GNU Autotools installed. Afterwards you can use the following commands to build a default configuration of uMurmur:
 
-<code>
-  $ ./autogen.sh
-  $ ./configure
-  $ make
-  $ sudo make install
-</code>
+
+    $ ./autogen.sh
+    $ ./configure
+    $ make
+    $ sudo make install
+
 
 ### Configuration options
 
