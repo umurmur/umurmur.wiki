@@ -12,8 +12,8 @@ Whichever way you choose, there are some dependencies that need to be installed 
 
 Aside of a C compiler, uMurmur requires the following libraries to be available:
 
-[libconfig](http://www.hyperrealm.com/libconfig/)
-[libprotoc-c](http://code.google.com/p/protobuf-c/) at least version 1.0.0
+- [libconfig](http://www.hyperrealm.com/libconfig/)
+- [libprotoc-c](http://code.google.com/p/protobuf-c/) at least version 1.0.0
 
 One of:
 
