@@ -1,5 +1,5 @@
-Building
-=
+#Building
+
 
 There are two supported ways of building uMumur.
   1. GNU Autotools
@@ -7,8 +7,8 @@ There are two supported ways of building uMumur.
 
 Whichever way you choose, there are some dependencies that need to be installed in order to successfully build uMurmur.
 
-Dependencies
--
+##Dependencies
+
 
 Aside of a C compiler, uMurmur requires the following libraries to be available:
 
@@ -23,8 +23,7 @@ One of:
 
 Please refer to your OS repository for the development files for these libraries.
 
-Using GNU Autotools
--
+##Using GNU Autotools
 
 Make sure you have GNU Autotools installed. Afterwards you can use the following commands to build a default configuration of uMurmur:
 
@@ -35,15 +34,35 @@ Make sure you have GNU Autotools installed. Afterwards you can use the following
     $ sudo make install
 
 
-### Configuration options
+###Configuration options
 
 You can supply different configuration options to the `configure` script:
 
 - `--with-ssl=[openssl|polarssl|gnutls]`- Selects the TLS backend (default: polarssl)
 - `--enable-shmapi` - Enables the SharedMemory API to use with tools like [umurmur-monitor](https://github.com/umurmur/umurmur-monitor)
-- `--enable-polarssl-test-cert` - Use the PolarSSL/mbedTLS testing certificate. DON'T USE THAT FOR PRODUCTION!!!
+- `--enable-polarssl-test-cert` - Use the PolarSSL/mbedTLS testing certificate.
 - `--enable-polarssl-havege` - Use the PolarSSL/mbedTLS HAVEGE random number generator.
 
 
-Using CMake
--
+##Using CMake
+
+To build uMurmur using CMake, at least CMake version 2.8.3 is required. If you are new to CMake, it is good practice to build the product 'out-of-tree'. In the following instructions, it is assumed you are starting inside your clone of the uMurmur repository.
+
+    $ cd ..
+    $ mkdir umurmur-build
+    $ cd umurmur-build
+    $ cmake ../umurmur
+    $ make
+    $ sudo make install
+
+###Configuration options
+
+As with GNU Autotools, there are some configuration options you might be interested in setting:
+
+- `-DSSL=[openssl|polarssl|gnutls]` - Select the TLS backend (default: polarssl)
+- `-DUSE_SHAREDMEMORY_API=[On|Off]` - Enables/Disables the SharedMemory API. (default: Off)
+- `-DUSE_POLARSSL_TESTCERT=[On|Off]` - Use the PolarSSL/mbedTLS testing certificate. (default: Off)
+- `-DUSE_POLARSSL_TESTCERT=[On|Off]` - Use the PolarSSL/mbedTLS HAVEGE random number generator. (default: Off)
+- `-DBUILD_UMURMUR_MONITOR=[On|Off]` - Build the umurmur-monitor utility. (default: Off)
+
+Please note that if you would like to build the umurmur-monitor utility, you would need to either use the `--recursive` option when cloning uMurmur or supply `-DUMURMUR_MONITOR_SOURCE_DIR=<path-to-umurmur-monitor-clone>`.
