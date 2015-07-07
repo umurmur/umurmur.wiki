@@ -6,7 +6,6 @@ Whichever way you choose, there are some dependencies that need to be installed 
 
 #Dependencies
 
-
 Aside of a C compiler, uMurmur requires the following libraries to be available:
 
 - [libconfig](http://www.hyperrealm.com/libconfig/)
@@ -18,7 +17,7 @@ One of:
 - [PolarSSL/mbedTLS](http://polarssl.org/)
 - [GnuTLS](http://gnutls.org/) at least version 3.0
 
-##Debian
+##Debian GNU/Linux
 
 To install the required packages on Debian 8 Jessie use these commands:
 
@@ -34,6 +33,26 @@ or
     $ sudo apt install libssl-dev
 
 Using GnuTLS on Debian GNU/Linux is currently not supported as the version that ships in the repository is too old.
+
+##Gentoo GNU/Linux
+
+To install the required libraries on Gentoo GNU/Linux use these commands:
+
+    # emerge -a dev-libs/libconfig
+    # emerge -a dev-libs/protobuf-c
+
+and choose any one of these:
+
+    # emerge -a net-libs/gnutls
+
+or
+
+    # emerge -a dev-libs/openssl
+
+or
+
+    # emerge -a net-libs/polarssl
+
 
 #Using GNU Autotools
 
