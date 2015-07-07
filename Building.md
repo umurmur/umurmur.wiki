@@ -38,11 +38,21 @@ Make sure you have GNU Autotools installed. Afterwards you can use the following
 
 You can supply different configuration options to the `configure` script:
 
-- `--with-ssl=[openssl|polarssl|gnutls]`- Selects the TLS backend (default: polarssl)
-- `--enable-shmapi` - Enables the SharedMemory API to use with tools like [umurmur-monitor](https://github.com/umurmur/umurmur-monitor)
-- `--enable-polarssl-test-cert` - Use the PolarSSL/mbedTLS testing certificate.
-- `--enable-polarssl-havege` - Use the PolarSSL/mbedTLS HAVEGE random number generator.
+**--with-ssl=[openssl|polarssl|gnutls]**
+    
+Selects the TLS backend. The default selection is **polarssl**
 
+**--enable-shmapi**
+
+Enables the SharedMemory API to use with tools like [umurmur-monitor](https://github.com/umurmur/umurmur-monitor)
+
+**--enable-polarssl-test-cert**
+
+Use the PolarSSL/mbedTLS testing certificate. **!!!DO NOT USE FOR PRODUCTION!!!***
+
+**--enable-polarssl-havege**
+
+Use the PolarSSL/mbedTLS HAVEGE random number generator.
 
 ##Using CMake
 
@@ -59,10 +69,32 @@ To build uMurmur using CMake, at least CMake version 2.8.3 is required. If you a
 
 As with GNU Autotools, there are some configuration options you might be interested in setting:
 
-- `-DSSL=[openssl|polarssl|gnutls]` - Select the TLS backend (default: polarssl)
-- `-DUSE_SHAREDMEMORY_API=[On|Off]` - Enables/Disables the SharedMemory API. (default: Off)
-- `-DUSE_POLARSSL_TESTCERT=[On|Off]` - Use the PolarSSL/mbedTLS testing certificate. (default: Off)
-- `-DUSE_POLARSSL_TESTCERT=[On|Off]` - Use the PolarSSL/mbedTLS HAVEGE random number generator. (default: Off)
-- `-DBUILD_UMURMUR_MONITOR=[On|Off]` - Build the umurmur-monitor utility. (default: Off)
+**-DSSL=[openssl|polarssl|gnutls]**
 
-Please note that if you would like to build the umurmur-monitor utility, you would need to either use the `--recursive` option when cloning uMurmur or supply `-DUMURMUR_MONITOR_SOURCE_DIR=<path-to-umurmur-monitor-clone>`.
+Select the TLS backend. The default is **polarssl**.
+
+**-DUSE_SHAREDMEMORY_API=[On|Off]**
+
+Enables/Disables the SharedMemory API. The default is **Off**.
+
+**-DUSE_POLARSSL_TESTCERT=[On|Off]**
+
+Use the PolarSSL/mbedTLS testing certificate. The default is **Off**.
+
+**-DUSE_POLARSSL_TESTCERT=[On|Off]**
+
+Use the PolarSSL/mbedTLS HAVEGE random number generator. The default is **Off**.
+
+**-DBUILD_UMURMUR_MONITOR=[On|Off]**
+
+Build the umurmur-monitor utility. The default is **Off**.
+
+Please note that if you would like to build the umurmur-monitor utility, you would need to either use the
+
+    --recursive
+
+option when cloning uMurmur or supply
+
+    -DUMURMUR_MONITOR_SOURCE_DIR=<path-to-umurmur-monitor-clone>`
+
+where `<path-to-umurmur-monitor-clone>` should be replaced with the patch to the cloned source code of [umurmur-monitor](https://github.com/umurmur/umurmur-monitor)
