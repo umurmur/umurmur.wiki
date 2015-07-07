@@ -1,13 +1,10 @@
-#Building
-
-
 There are two supported ways of building uMumur.
   1. GNU Autotools
   2. CMake
 
 Whichever way you choose, there are some dependencies that need to be installed in order to successfully build uMurmur.
 
-##Dependencies
+#Dependencies
 
 
 Aside of a C compiler, uMurmur requires the following libraries to be available:
@@ -21,9 +18,24 @@ One of:
 - [PolarSSL/mbedTLS](http://polarssl.org/)
 - [GnuTLS](http://gnutls.org/) at least version 3.0
 
-Please refer to your OS repository for the development files for these libraries.
+##Debian
 
-##Using GNU Autotools
+To install the required packages on Debian 8 Jessie use these commands:
+
+    $ sudo apt install libconfig-dev
+    $ sudo apt install libprotobuf-c-dev
+
+and choose either one of these:
+
+    $ sudo apt install libpolarssl-dev
+
+or
+
+    $ sudo apt install libssl-dev
+
+Using GnuTLS on Debian GNU/Linux is currently not supported as the version that ships in the repository is too old.
+
+#Using GNU Autotools
 
 Make sure you have GNU Autotools installed. Afterwards you can use the following commands to build a default configuration of uMurmur:
 
@@ -34,7 +46,7 @@ Make sure you have GNU Autotools installed. Afterwards you can use the following
     $ sudo make install
 
 
-###Configuration options
+##Configuration options
 
 You can supply different configuration options to the `configure` script:
 
@@ -54,7 +66,7 @@ Use the PolarSSL/mbedTLS testing certificate. **!!!DO NOT USE FOR PRODUCTION!!!*
 
 Use the PolarSSL/mbedTLS HAVEGE random number generator.
 
-##Using CMake
+#Using CMake
 
 To build uMurmur using CMake, at least CMake version 2.8.3 is required. If you are new to CMake, it is good practice to build the product 'out-of-tree'. In the following instructions, it is assumed you are starting inside your clone of the uMurmur repository.
 
@@ -65,7 +77,7 @@ To build uMurmur using CMake, at least CMake version 2.8.3 is required. If you a
     $ make
     $ sudo make install
 
-###Configuration options
+##Configuration options
 
 As with GNU Autotools, there are some configuration options you might be interested in setting:
 
