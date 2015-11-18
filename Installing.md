@@ -1,5 +1,9 @@
 There are different operating systems that feature uMurmur in their repositories. To complete your setup, you need to generate the necessary encryption key with its associated certificate. For information on how to do that, please refer to [Configuration](Configuration).
 
+# openSUSE
+
+uMurmur is available via the [openSUSE Build Service](http://software.opensuse.org/download.html?project=home%3Abgaechter&package=umurmur)
+
 # Arch Linux
 
 uMurmur is available in Arch via the Community repository. You can simply run:
