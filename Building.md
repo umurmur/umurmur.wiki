@@ -100,7 +100,7 @@ To build uMurmur using CMake, at least CMake version 2.8.3 is required. If you a
 
 As with GNU Autotools, there are some configuration options you might be interested in setting:
 
-**-DSSL=[openssl|polarssl|gnutls]**
+**-DSSL=[openssl|mbedtls|polarssl|gnutls]**
 
 Select the TLS backend. The default is **polarssl**.
 
