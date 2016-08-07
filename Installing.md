@@ -54,6 +54,14 @@ uMurmur is available in FreeBSD vi the ports repository. If you have already [in
     # make install
     # make clean
 
+# Void Linux
+
+uMurmir is included in the Void Linux xbps-Package system; to install the binary run:
+
+    # xbps-install umurmur
+
+A user and service will be automatically created and can be managed with `runit`.
+
 # Other operating systems
 
 If your OS does not feature uMurmur in its repository or in third-party repositories please refer to (Building)[Building] for information on how to build uMurmur from source.
