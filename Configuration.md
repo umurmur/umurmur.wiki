@@ -18,6 +18,7 @@
     sync_banfile = false;      # Keep banfile synced. Default is false, which means it is saved to at shutdown only.
     allow_textmessage = true;  # Default is true
     opus_threshold = 100;      # Required percentage of users that support Opus codec for it to be chosen
+    show_addresses = true; # Whether to show client's IP addresses under user information
     max_users = 10;
 
     # bindport = 64738;
