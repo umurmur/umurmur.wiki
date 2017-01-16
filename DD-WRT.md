@@ -21,6 +21,7 @@ Use the command `wget` to download the required packages to `/tmp/root`. The URL
     # wget http://downloads.openwrt.org/snapshots/trunk/ar71xx/generic/packages/base/libopenssl_1.0.2j-1_ar71xx.ipk
 
 The polarSSL version should be works and consume less memory and flash(untested):
+
     # wget https://downloads.openwrt.org/backfire/10.03.1/atheros/packages/umurmur-polarssl_0.2.6-1_atheros.ipk
     # wget http://downloads.openwrt.org/snapshots/trunk/ar71xx/generic/packages/base/libpolarssl_1.3.17-1_ar71xx.ipk
 
