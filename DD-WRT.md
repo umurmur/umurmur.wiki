@@ -13,12 +13,16 @@ Assuming that you have enough space available on JFFS: Log onto your router usin
 
     # cd /tmp/root
 
-Use the command `wget` to download the required packages to `/tmp/root`. The URLs listed below worked on my **Atheros-based TP-Link WR1043ND**. To find which files you need, look in the DD-WRT router database (or here: [Supported Devices](http://www.dd-wrt.com/wiki/index.php/Supported_Devices)) and find out what platform your router is based on, then find the appropriate directory in http://downloads.openwrt.org/snapshots/trunk/ for your platform and change the URLs accordingly.
+Use the command `wget` to download the required packages to `/tmp/root`. The URLs listed below worked on my **Atheros-based TP-Link WR1043ND**. To find which files you need, look in the DD-WRT router database (or here: [Supported Devices](http://www.dd-wrt.com/wiki/index.php/Supported_Devices)) and find out what platform your router is based on, then find the appropriate directory in http://downloads.openwrt.org/snapshots/trunk/ for your platform and change the URLs accordingly. For example, `ar71xx` is compatible with WR1041ND:
 
-    # wget http://downloads.openwrt.org/snapshots/trunk/atheros/packages/umurmur-polarssl_0.2.10-1_atheros.ipk 
-    # wget http://downloads.openwrt.org/snapshots/trunk/atheros/packages/libpolarssl_1.1.3-1_atheros.ipk  
-    # wget http://downloads.openwrt.org/snapshots/trunk/atheros/packages/libprotobuf-c_0.15-1_atheros.ipk 
-    # wget http://downloads.openwrt.org/snapshots/trunk/atheros/packages/libconfig_1.4.8-2_atheros.ipk
+    # wget http://downloads.openwrt.org/snapshots/trunk/ar71xx/generic/packages/packages/umurmur-openssl_0.2.16-20161126-1_ar71xx.ipk
+    # wget http://downloads.openwrt.org/snapshots/trunk/ar71xx/generic/packages/base/libconfig_1.4.9-1_ar71xx.ipk
+    # wget http://downloads.openwrt.org/snapshots/trunk/ar71xx/generic/packages/packages/libprotobuf-c_v1.2.1_ar71xx.ipk
+    # wget http://downloads.openwrt.org/snapshots/trunk/ar71xx/generic/packages/base/libopenssl_1.0.2j-1_ar71xx.ipk
+
+The polarSSL version should be works and consume less memory and flash(untested):
+    # wget https://downloads.openwrt.org/backfire/10.03.1/atheros/packages/umurmur-polarssl_0.2.6-1_atheros.ipk
+    # wget http://downloads.openwrt.org/snapshots/trunk/ar71xx/generic/packages/base/libpolarssl_1.3.17-1_ar71xx.ipk
 
 Use [`ipkg`](http://www.dd-wrt.com/wiki/index.php/Ipkg) to install the packages on the JFFS. `ipkg` supports downloading and installing the packages in 1 step, but it threw errors on my router. Downloading them with `wget` and then installing them like this still showed warnings (ERROR: File not found, etc) but worked fine. You can do a `dry run` by using
 
@@ -27,10 +31,10 @@ Use [`ipkg`](http://www.dd-wrt.com/wiki/index.php/Ipkg) to install the packages 
 to install the packages in the RAM, so you can test umurmur without making permanent changes.
 
     # cd /jffs
-    # ipkg -d jffs /tmp/root/umurmur-polarssl_0.2.10-1_atheros.ipk 
-    # ipkg -d jffs /tmp/root/libpolarssl_1.1.3-1_atheros.ipk
-    # ipkg -d jffs /tmp/root/libprotobuf-c_0.15-1_atheros.ipk 
-    # ipkg -d jffs /tmp/root/libconfig_1.4.8-2_atheros.ipk
+    # ipkg -d jffs /tmp/root/umurmur-openssl_0.2.16-20161126-1_ar71xx.ipk
+    # ipkg -d jffs /tmp/root/libopenssl_1.0.2j-1_ar71xx.ipk
+    # ipkg -d jffs /tmp/root/libprotobuf-c_v1.2.1_ar71xx.ipk
+    # ipkg -d jffs /tmp/root/libconfig_1.4.9-1_ar71xx.ipk
 
 At this point, you can test whether umurmur will work by running it in interactive mode. This means you can see the output and errors of umurmur, and try connecting using mumble. Be sure to use the `-d` switch, otherwise umurmur runs as a daemon:
 
