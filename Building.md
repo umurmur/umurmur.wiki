@@ -69,7 +69,7 @@ Make sure you have GNU Autotools installed. Afterwards you can use the following
 
 You can supply different configuration options to the `configure` script:
 
-**--with-ssl=[openssl|polarssl|gnutls]**
+**--with-ssl=[openssl|polarssl|gnutls|mbedtls]**
     
 Selects the TLS backend. The default selection is **polarssl**
 
