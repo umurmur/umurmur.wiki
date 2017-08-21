@@ -1,10 +1,10 @@
-There are two supported ways of building uMumur.
-  1. GNU Autotools
-  2. CMake
+There are two ways of building uMumur.
+  1. CMake
+  2. GNU Autotools (deprecated and will be removed in a future release)
 
 Whichever way you choose, there are some dependencies that need to be installed in order to successfully build uMurmur.
 
-#Dependencies
+# Dependencies
 
 Aside of a C compiler, uMurmur requires the following libraries to be available:
 
@@ -17,7 +17,7 @@ One of:
 - [PolarSSL/mbedTLS](http://polarssl.org/)
 - [GnuTLS](http://gnutls.org/) at least version 3.0
 
-##Debian GNU/Linux
+## Debian GNU/Linux
 
 To install the required packages on Debian 8 Jessie use these commands:
 
@@ -34,7 +34,7 @@ or
 
 Using GnuTLS on Debian GNU/Linux is currently not supported as the version that ships in the repository is too old.
 
-##Gentoo GNU/Linux
+## Gentoo GNU/Linux
 
 To install the required libraries on Gentoo GNU/Linux use these commands:
 
@@ -54,38 +54,7 @@ or
     # emerge -a net-libs/polarssl
 
 
-#Using GNU Autotools
-
-Make sure you have GNU Autotools installed. Afterwards you can use the following commands to build a default configuration of uMurmur:
-
-
-    $ ./autogen.sh
-    $ ./configure
-    $ make
-    $ sudo make install
-
-
-##Configuration options
-
-You can supply different configuration options to the `configure` script:
-
-**--with-ssl=[openssl|polarssl|gnutls|mbedtls]**
-    
-Selects the TLS backend. The default selection is **polarssl**
-
-**--enable-shmapi**
-
-Enables the SharedMemory API to use with tools like [umurmur-monitor](https://github.com/umurmur/umurmur-monitor)
-
-**--enable-polarssl-test-cert**
-
-Use the PolarSSL/mbedTLS testing certificate. **!!!DO NOT USE FOR PRODUCTION!!!***
-
-**--enable-polarssl-havege**
-
-Use the PolarSSL/mbedTLS HAVEGE random number generator.
-
-#Using CMake
+# Using CMake
 
 To build uMurmur using CMake, at least CMake version 2.8.3 is required. If you are new to CMake, it is good practice to build the product 'out-of-tree'. In the following instructions, it is assumed you are starting inside your clone of the uMurmur repository.
 
@@ -96,7 +65,7 @@ To build uMurmur using CMake, at least CMake version 2.8.3 is required. If you a
     $ make
     $ sudo make install
 
-##Configuration options
+## Configuration options
 
 As with GNU Autotools, there are some configuration options you might be interested in setting:
 
@@ -129,3 +98,36 @@ option when cloning uMurmur or supply
     -DUMURMUR_MONITOR_SOURCE_DIR=<path-to-umurmur-monitor-clone>`
 
 where `<path-to-umurmur-monitor-clone>` should be replaced with the patch to the cloned source code of [umurmur-monitor](https://github.com/umurmur/umurmur-monitor)
+
+# Using GNU Autotools (DEPRECATED)
+
+Building with GNU Autotools is no longer supported, and the option to do so will be removed entirely in a future release. We strongly recommend that you build with cmake instead.
+
+Make sure you have GNU Autotools installed. Afterwards you can use the following commands to build a default configuration of uMurmur:
+
+
+    $ ./autogen.sh
+    $ ./configure
+    $ make
+    $ sudo make install
+
+
+## Configuration options
+
+You can supply different configuration options to the `configure` script:
+
+**--with-ssl=[openssl|polarssl|gnutls|mbedtls]**
+    
+Selects the TLS backend. The default selection is **polarssl**
+
+**--enable-shmapi**
+
+Enables the SharedMemory API to use with tools like [umurmur-monitor](https://github.com/umurmur/umurmur-monitor)
+
+**--enable-polarssl-test-cert**
+
+Use the PolarSSL/mbedTLS testing certificate. **!!!DO NOT USE FOR PRODUCTION!!!***
+
+**--enable-polarssl-havege**
+
+Use the PolarSSL/mbedTLS HAVEGE random number generator.
