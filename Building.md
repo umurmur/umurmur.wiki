@@ -77,11 +77,11 @@ Select the TLS backend. The default is **polarssl**.
 
 Enables/Disables the SharedMemory API. The default is **Off**.
 
-**-DUSE_POLARSSL_TESTCERT=[On|Off]**
+**-DUSE_{POLARSSL,MBEDTLS}_TESTCERT=[On|Off]**
 
 Use the PolarSSL/mbedTLS testing certificate. The default is **Off**.
 
-**-DUSE_POLARSSL_TESTCERT=[On|Off]**
+**-DUSE_{POLARSSL,MBEDTLS}_HAVEGE=[On|Off]**
 
 Use the PolarSSL/mbedTLS HAVEGE random number generator. The default is **Off**.
 
