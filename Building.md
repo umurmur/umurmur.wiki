@@ -126,7 +126,7 @@ Enables the SharedMemory API to use with tools like [umurmur-monitor](https://gi
 
 **--enable-polarssl-test-cert**
 
-Use the PolarSSL/mbedTLS testing certificate. **!!!DO NOT USE FOR PRODUCTION!!!***
+Use the PolarSSL/mbedTLS testing certificate. ***!!!DO NOT USE FOR PRODUCTION!!!***
 
 **--enable-polarssl-havege**
 
