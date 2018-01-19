@@ -21,8 +21,7 @@ One of:
 
 To install the required packages on Debian 8 Jessie use these commands:
 
-    $ sudo apt install libconfig-dev
-    $ sudo apt install libprotobuf-c-dev
+    $ sudo apt install libconfig-dev libprotobuf-c-dev
 
 and choose either one of these:
 
@@ -105,12 +104,10 @@ Building with GNU Autotools is no longer supported, and the option to do so will
 
 Make sure you have GNU Autotools installed. Afterwards you can use the following commands to build a default configuration of uMurmur:
 
-
     $ ./autogen.sh
     $ ./configure
     $ make
     $ sudo make install
-
 
 ## Configuration options
 
@@ -126,7 +123,7 @@ Enables the SharedMemory API to use with tools like [umurmur-monitor](https://gi
 
 **--enable-polarssl-test-cert**
 
-Use the PolarSSL/mbedTLS testing certificate. ***!!!DO NOT USE FOR PRODUCTION!!!***
+Use the PolarSSL/mbedTLS testing certificate. ***!!!NOT INTENDED FOR PRODUCTION!!!***
 
 **--enable-polarssl-havege**
 
