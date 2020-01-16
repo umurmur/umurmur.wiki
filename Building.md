@@ -1,4 +1,4 @@
-There are two ways of building uMumur.
+There are two ways of building uMurmur.
   1. CMake
   2. GNU Autotools (deprecated and will be removed in a future release)
 
