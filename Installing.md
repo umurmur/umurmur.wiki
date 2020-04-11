@@ -54,6 +54,10 @@ uMurmur is available in FreeBSD vi the ports repository. If you have already [in
     # make install
     # make clean
 
+# OpenBSD
+
+uMurmur is available in OpenBSD ports (audio/umurmur) and packages.
+
 # Void Linux
 
 uMurmir is included in the Void Linux xbps-Package system; to install the binary run:
