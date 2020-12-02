@@ -6,51 +6,16 @@ Whichever way you choose, there are some dependencies that need to be installed 
 
 # Dependencies
 
-Aside of a C compiler, uMurmur requires the following libraries to be available:
+The following libraries are required:
 
 - [libconfig](http://www.hyperrealm.com/libconfig/)
-- [libprotoc-c](http://code.google.com/p/protobuf-c/) at least version 1.0.0
+- [libprotobuf-c](https://github.com/protobuf-c/protobuf-c) at least version 1.0.0
 
-One of:
+And one of:
 
-- [OpenSSL](http://www.openssl.org/)
-- [PolarSSL/mbedTLS](http://polarssl.org/)
-- [GnuTLS](http://gnutls.org/) at least version 3.0
-
-## Debian GNU/Linux
-
-To install the required packages on Debian 8 Jessie use these commands:
-
-    $ sudo apt install libconfig-dev libprotobuf-c-dev
-
-and choose either one of these:
-
-    $ sudo apt install libpolarssl-dev
-
-or
-
-    $ sudo apt install libssl-dev
-
-Using GnuTLS on Debian GNU/Linux is currently not supported as the version that ships in the repository is too old.
-
-## Gentoo GNU/Linux
-
-To install the required libraries on Gentoo GNU/Linux use these commands:
-
-    # emerge -a dev-libs/libconfig
-    # emerge -a dev-libs/protobuf-c
-
-and choose any one of these:
-
-    # emerge -a net-libs/gnutls
-
-or
-
-    # emerge -a dev-libs/openssl
-
-or
-
-    # emerge -a net-libs/polarssl
+- [OpenSSL](https://www.openssl.org/)
+- [mbedTLS](https://tls.mbed.org/)
+- [GnuTLS](https://www.gnutls.org/) at least version 3.0
 
 
 # Using CMake
@@ -66,23 +31,23 @@ To build uMurmur using CMake, at least CMake version 2.8.3 is required. If you a
 
 ## Configuration options
 
-As with GNU Autotools, there are some configuration options you might be interested in setting:
+There are some configuration options you might be interested in setting:
 
-**-DSSL=[openssl|mbedtls|polarssl|gnutls]**
+**-DSSL=[openssl|mbedtls|gnutls]**
 
-Select the TLS backend. The default is **polarssl**.
+Select the TLS backend. The default is **openssl**.
 
 **-DUSE_SHAREDMEMORY_API=[On|Off]**
 
 Enables/Disables the SharedMemory API. The default is **Off**.
 
-**-DUSE_{POLARSSL,MBEDTLS}_TESTCERT=[On|Off]**
+**-DUSE_MBEDTLS_TESTCERT=[On|Off]**
 
-Use the PolarSSL/mbedTLS testing certificate. The default is **Off**.
+Use the mbedTLS testing certificate. The default is **Off**.
 
-**-DUSE_{POLARSSL,MBEDTLS}_HAVEGE=[On|Off]**
+**-DUSE_MBEDTLS_HAVEGE=[On|Off]**
 
-Use the PolarSSL/mbedTLS HAVEGE random number generator. The default is **Off**.
+Use the mbedTLS HAVEGE random number generator. The default is **Off**.
 
 **-DBUILD_UMURMUR_MONITOR=[On|Off]**
 
@@ -111,20 +76,20 @@ Make sure you have GNU Autotools installed. Afterwards you can use the following
 
 ## Configuration options
 
-You can supply different configuration options to the `configure` script:
+You can supply different configuration options to the `configure` script (use `configure --help` for all options):
 
-**--with-ssl=[openssl|polarssl|gnutls|mbedtls]**
+**--with-ssl=[openssl|gnutls|mbedtls]**
     
-Selects the TLS backend. The default selection is **polarssl**
+Selects the TLS backend. The default selection is **openssl**
 
 **--enable-shmapi**
 
 Enables the SharedMemory API to use with tools like [umurmur-monitor](https://github.com/umurmur/umurmur-monitor)
 
-**--enable-polarssl-test-cert**
+**--enable-mbedtls-test-cert**
 
-Use the PolarSSL/mbedTLS testing certificate. ***!!!NOT INTENDED FOR PRODUCTION!!!***
+Use the mbedTLS testing certificate. ***!!!NOT INTENDED FOR PRODUCTION!!!***
 
-**--enable-polarssl-havege**
+**--enable-mbedtls-havege**
 
-Use the PolarSSL/mbedTLS HAVEGE random number generator.
+Use the mbedTLS HAVEGE random number generator.
