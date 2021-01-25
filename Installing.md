@@ -26,9 +26,9 @@ Please note that at the time of this writing, umurmur is KEYWORD-masked on ARM.
 
 # OpenWRT
 
-uMurmur is available in OpenWRT in two flavors (using OpenSSL or PolarSSL). If you've got shell-access on your device, you can simply run:
+uMurmur is available in OpenWRT in two flavors (using OpenSSL or mbedTLS). If you've got shell-access on your device, you can simply run:
 
-    # opkg install umurmur-polarssl
+    # opkg install umurmur-mbedtls
 
 or:
 
