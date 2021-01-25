@@ -135,6 +135,8 @@ Summary of channel parameters:
 
 ### Channel link configuration
 
-Channel links is a one-way duplication of speech from one channel to another when whispering to the channel. It is not neccesary to configure this unless you need it. An example usage, as demonstrated in the example configuration above, is to make all speech whispered to the lobby also be directed to the team channels. The speech in the team channels is not directed to the lobby.
+A channel link is a one-way duplication of speech from one channel to another. It is not neccesary to configure this unless you need it. An example usage, as demonstrated in the example configuration above, is to make all speech in the lobby also be directed to the team channels. The speech in the team channels is not directed to the lobby. 
+
+Note that the channel link implementation before version 0.2.18 only directed whisper/scream voice data to the target channel. This was due to a misinterpretation of the Murmur implementation. As of version 0.2.18 it should be working as expected.
 
 In `channel_links`, both `source` and `destination` parameters are required.
