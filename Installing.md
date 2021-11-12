@@ -4,6 +4,12 @@ There are different operating systems that feature uMurmur in their repositories
 
 uMurmur is available via the [openSUSE Build Service](http://software.opensuse.org/download.html?project=home%3Abgaechter&package=umurmur)
 
+# Alpine Linux
+
+uMurmur is available in Alpine via the Main repository. You can simply run:
+
+    # apk add umurmur
+
 # Arch Linux
 
 uMurmur is available in Arch via the Community repository. You can simply run:
