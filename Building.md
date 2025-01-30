@@ -20,7 +20,7 @@ And one of:
 
 # Using CMake
 
-To build uMurmur using CMake, at least CMake version 2.8.3 is required. If you are new to CMake, it is good practice to build the product 'out-of-tree'. In the following instructions, it is assumed you are starting inside your clone of the uMurmur repository.
+To build uMurmur using CMake, at least CMake version 3.10 is required. If you are new to CMake, it is good practice to build the product 'out-of-tree'. In the following instructions, it is assumed you are starting inside your clone of the uMurmur repository.
 
     $ cd ..
     $ mkdir umurmur-build
