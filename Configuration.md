@@ -34,6 +34,13 @@ Optional parameters with defaults within parenthesis:
 * `allow_textmessage` (true) [0.2.9]
 * `opus_threshold` (100) [0.2.11]
 
+### Privilege dropping
+* `username`: The process will drop its privileges after reading certificates.
+* `groupname`: If not set, the primary `gid` of the above `username` will be used.
+
+### Logging
+* `logfile` By default, log messages go to syslog. Ensure that ownership matches the user/group above.
+
 ### Channel configuration
 
 In the channel configuration `name` and `parent` are required. The `noenter`, `password` and `description` parameters are optional, where `noenter` defaults to **_false_**, `description` and `password` to **_""_**.
