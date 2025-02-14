@@ -22,12 +22,10 @@ And one of:
 
 To build uMurmur using CMake, at least CMake version 3.10 is required. If you are new to CMake, it is good practice to build the product 'out-of-tree'. In the following instructions, it is assumed you are starting inside your clone of the uMurmur repository.
 
-    $ cd ..
-    $ mkdir umurmur-build
-    $ cd umurmur-build
-    $ cmake ../umurmur
-    $ make
-    $ sudo make install
+    $ cmake -B builddir -H . -D SSL=mbedtls   # Build against the Mbed TLS library instead of OpenSSL, the default
+    $ ccmake builddir                         # Optionally set other options interactively
+    $ cmake --build builddir
+    $ sudo cmake --install builddir
 
 ## Configuration options
 
